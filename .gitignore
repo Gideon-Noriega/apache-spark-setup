@@ -1,0 +1,21 @@
+# Spark installation files
+spark-*.tgz
+spark-*-bin-hadoop*/
+
+# Logs
+*.log
+logs/
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.temp
