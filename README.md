@@ -12,6 +12,8 @@ Complete setup guide and scripts for installing Apache Spark 4.0.1 with Hadoop 3
 
 - **SPARK_SETUP_GUIDE.md**: Complete step-by-step installation guide
 - **start-spark-cluster.sh**: Automated cluster startup script
+- **spark-cluster.service**: Systemd service for automatic startup
+- **SERVICE_SETUP.md**: Service installation and management guide
 
 ## Requirements
 
@@ -24,6 +26,7 @@ Complete setup guide and scripts for installing Apache Spark 4.0.1 with Hadoop 3
 ✅ Spark 4.0.1 with Hadoop 3 integration  
 ✅ Java 17 compatibility  
 ✅ Automated cluster startup  
+✅ Systemd service for auto-start on boot  
 ✅ Web UI access (ports 8080, 8081)  
 ✅ Verified with SparkPi examples  
 
@@ -44,6 +47,21 @@ spark-submit --class org.apache.spark.examples.SparkPi \
 stop-all.sh
 ```
 
-## Support
+## Documentation
 
-For detailed installation instructions, troubleshooting, and configuration options, see [SPARK_SETUP_GUIDE.md](SPARK_SETUP_GUIDE.md).
+- [SPARK_SETUP_GUIDE.md](SPARK_SETUP_GUIDE.md) - Complete installation guide
+- [SERVICE_SETUP.md](SERVICE_SETUP.md) - Systemd service setup and management
+
+## Service Management
+
+```bash
+# Enable auto-start on boot
+sudo systemctl enable spark-cluster.service
+
+# Start/stop service
+sudo systemctl start spark-cluster.service
+sudo systemctl stop spark-cluster.service
+
+# Check status
+sudo systemctl status spark-cluster.service
+```

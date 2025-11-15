@@ -1,0 +1,18 @@
+[Unit]
+Description=Apache Spark Cluster
+After=network.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+User=gkipsang
+Group=gkipsang
+Environment=SPARK_HOME=/usr/local/spark
+Environment=PATH=/usr/local/spark/bin:/usr/local/spark/sbin:/usr/bin:/bin
+ExecStart=/usr/local/spark/sbin/start-master.sh
+ExecStartPost=/bin/sleep 3
+ExecStartPost=/bin/bash -c '/usr/local/spark/sbin/start-worker.sh spark://$(hostname):7077'
+ExecStop=/usr/local/spark/sbin/stop-all.sh
+
+[Install]
+WantedBy=multi-user.target
